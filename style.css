@@ -1,0 +1,310 @@
+/* reset margin padding default */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #fefce8;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------
+   1. Bikin Layout Pake Flexbox (Navbar, Hero, dll)
+   -------------------------------------------------- */
+
+/* styling navbar */
+.navbar {
+    display: flex;                 /* pakai flexbox biar rata */
+    justify-content: space-between;/* logo kiri, menu kanan */
+    align-items: center;
+    background-color: #facc15;     /* kuning minion */
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #1e293b;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: #eab308;
+}
+
+/* styling banner hero */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: linear-gradient(135deg, #fde047 0%, #ca8a04 100%);
+    min-height: 45vh;
+}
+
+.hero-content {
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;        /* susun ke bawah */
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.badge {
+    background-color: #1e293b;
+    color: #fde047;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #0f172a;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btn-outline {
+    border: 2px solid #1e293b;
+    color: #1e293b;
+}
+
+/* bar statistik */
+.stat-bar {
+    display: flex;
+    justify-content: space-around;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* footer paling bawah */
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 1.5rem;
+    margin-top: 4rem;
+}
+
+
+/* --------------------------------------------------
+   2. CSS Grid Buat Kartu Anggota
+   -------------------------------------------------- */
+
+.container {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    color: #0f172a;
+}
+
+/* grid otomatis biar responsif tanpa banyak query */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
+    gap: 2rem;
+}
+
+/* kotak kartu */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 2px solid #fef08a;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-leader {
+    border: 3px solid #eab308;
+}
+
+.card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #eab308;
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background-color: #fef08a;
+    padding: 1rem;
+}
+
+.card-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.card-body h3 {
+    font-size: 1.3rem;
+    color: #0f172a;
+}
+
+.role {
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 0.85rem;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+
+/* --------------------------------------------------
+   3. Media Queries (Biar Rapi pas Di-preview Layar HP)
+   -------------------------------------------------- */
+
+/* aturan pas dibuka di HP / Tablet */
+@media screen and (max-width: 768px) {
+    
+    .navbar {
+        flex-direction: column;    
+        gap: 0.8rem;
+        padding: 0.8rem 1rem;
+    }
+
+    /* menu tetep ke samping biar ga kepanjangan ke bawah */
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem 0.8rem;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .hero {
+        padding: 2.5rem 1rem;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .stat-bar {
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+}
+
+/* HP yang layarnya kecil banget */
+@media screen and (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        text-align: center;
+    }
+}
